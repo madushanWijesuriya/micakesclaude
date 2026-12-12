@@ -1,0 +1,79 @@
+---
+// DESIGN.md "Header": on the lavender page, 76px. Logo mark + live "Mi Cakes" text and tagline on the left,
+// a white pill nav on the right; under 700px the nav sits behind a round 44px menu button.
+import { Image } from 'astro:assets';
+import logoMark from '../../assets/raw/logo/logo-mark.png';
+import { business } from '../data/business';
+import { NAV_ITEMS, isCurrent, visibleNav } from '../lib/nav';
+
+const pageFiles = Object.keys(import.meta.glob('../pages/**/*.astro'));
+const nav = visibleNav(NAV_ITEMS, pageFiles);
+const current = Astro.url.pathname;
+---
+
+<header>
+  <div class="container-page relative flex h-[76px] items-center justify-between gap-4">
+    <a href="/" aria-label={`${business.name}, home`} class="flex min-h-11 items-center gap-[10px] no-underline">
+      <Image src={logoMark} alt={`${business.name} logo`} height={52} densities={[1, 2]} class="h-[52px] w-auto" loading="eager" />
+      <span class="flex flex-col">
+        <span data-brand-name class="text-[1.6rem] leading-none font-bold tracking-[-0.01em] text-purple"
+          >Mi <span class="font-normal text-purple-mid">Cakes</span></span
+        >
+        <span data-tagline class="mt-1 text-xs leading-[1.2] font-semibold text-purple max-[479px]:hidden">{business.tagline}</span>
+      </span>
+    </a>
+    {
+      nav.length > 0 && (
+        <>
+          <button
+            type="button"
+            class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink min-[700px]:hidden"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="site-nav"
+            data-menu-button
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <nav
+            id="site-nav"
+            aria-label="Main"
+            class="absolute top-[72px] right-4 z-40 hidden data-[open]:block min-[700px]:static min-[700px]:block"
+          >
+            <ul class="flex flex-col gap-1 rounded-[20px] bg-white p-1 min-[700px]:flex-row min-[700px]:rounded-full">
+              {nav.map((item) => {
+                const active = isCurrent(item.href, current);
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={active ? 'page' : undefined}
+                      class:list={[
+                        'flex min-h-11 items-center rounded-full px-[18px] py-[10px] font-bold no-underline',
+                        active ? 'bg-plum text-white' : 'text-ink hover:bg-lavender',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </>
+      )
+    }
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const nav = document.getElementById('site-nav');
+  button?.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    nav?.toggleAttribute('data-open', open);
+  });
+</script>

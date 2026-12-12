@@ -1,0 +1,48 @@
+---
+// DESIGN.md "WhatsApp button": the only CTA style. Pink pill, plum text, WhatsApp logo in a white icon dot.
+import { business } from '../data/business';
+import { CTA_LABEL, generalMessage, whatsappLink } from '../lib/whatsapp';
+
+interface Props {
+  /** Pre-filled message; build it with cakeMessage / categoryMessage. Defaults to the general one. */
+  message?: string;
+  /** default: 48px; card: 44px, full card width, no dot under 480px. */
+  size?: 'default' | 'card';
+  class?: string;
+  /** data-* hooks, e.g. `data-order-sheet` to open the order sheet. */
+  [data: `data-${string}`]: string | undefined;
+}
+
+const { message = generalMessage(), size = 'default', class: extra = '', ...data } = Astro.props;
+if (!business.whatsapp) throw new Error('business.whatsapp is not set');
+const href = whatsappLink(business.whatsapp, message);
+
+const look = {
+  default: {
+    link: 'inline-flex min-h-12 gap-[10px] py-[6px] pr-5 pl-[6px] text-base',
+    dot: 'h-9 w-9',
+    logo: 22,
+  },
+  card: {
+    link: 'flex w-full min-h-11 gap-2 py-1 pr-3 pl-1 text-left text-[0.8125rem] max-[479px]:justify-center max-[479px]:px-3 max-[479px]:py-[6px] max-[479px]:text-center',
+    dot: 'h-[34px] w-[34px] max-[479px]:hidden',
+    logo: 18,
+  },
+}[size];
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  {...data}
+  class:list={['items-center rounded-full bg-pink leading-tight font-bold text-plum no-underline', look.link, extra]}
+>
+  <span data-icon-dot aria-hidden="true" class:list={['inline-flex shrink-0 items-center justify-center rounded-full bg-white', look.dot]}>
+    <svg viewBox="0 0 24 24" width={look.logo} height={look.logo} fill="currentColor"
+      ><path
+        d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"
+      ></path></svg
+    >
+  </span>{CTA_LABEL}
+</a>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup I2 — Occasions · Mi Cakes (throwaway)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --bg:#FDF0F6; --surface:#fff; --alt:#fff; --ink:#3A1A47; --accent:#7B449C; --dark:#3A1A47; --on-dark:#F6BAD8;
+          --btn:#7B449C; --btn-h:#5f3279; --br:999px; --head:Fredoka, sans-serif; --headW:600; --body:Nunito, sans-serif; }
+  .notice { background: var(--accent); color: #fff; text-align: center; padding: .55rem 1rem; font-weight: 700; font-size: .9375rem; }
+
+  /* Hero: two paths side by side — pick from our cakes, or bring your own idea */
+  .hero { padding-block: 2rem 4rem; text-align: center; }
+  .hero h1 { max-width: 16ch; margin-inline: auto; }
+  .hero .lede { margin-inline: auto; }
+  .paths { display: grid; gap: 1rem; margin-top: 2rem; text-align: left; }
+  @media (min-width: 760px) { .paths { grid-template-columns: 1fr 1fr; } }
+  .path { position: relative; display: block; border-radius: 28px; overflow: hidden; color: #fff; text-decoration: none; min-height: 340px; }
+  .path img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .path div { position: absolute; inset: auto 0 0 0; padding: 4rem 1.5rem 1.5rem; background: linear-gradient(transparent, rgba(58,26,71,.8) 40%, rgba(58,26,71,.95)); }
+  .path h2 { color: #fff; margin: 0 0 .25rem; font-size: 1.75rem; }
+  .path p { margin: 0 0 1rem; }
+  .path .pill { display: inline-block; background: #F6BAD8; color: #3A1A47; font-weight: 800; padding: .55rem 1.1rem; border-radius: 999px; }
+
+  /* Occasion row: big round thumbnails */
+  .occ { display: grid; grid-auto-flow: column; grid-auto-columns: 132px; gap: 1rem; overflow-x: auto; padding-bottom: .5rem; scroll-snap-type: x mandatory; }
+  @media (min-width: 800px) { .occ { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); overflow: visible; } }
+  .occ a { text-align: center; text-decoration: none; color: var(--ink); font-weight: 800; scroll-snap-align: start; }
+  .occ img { aspect-ratio: 1; object-fit: cover; width: 100%; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 0 0 2px #F6BAD8; margin-bottom: .6rem; }
+
+  /* Reasons row */
+  .reasons { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .reasons div { background: #fff; border-radius: 24px; padding: 1.5rem; }
+  .reasons svg { width: 36px; height: 36px; color: var(--accent); margin-bottom: .5rem; }
+  .reasons h3 { font-size: 1.2rem; }
+  .reasons p { margin: 0; }
+
+  /* Guest picker → WhatsApp */
+  .picker { background: #fff; border-radius: 28px; padding: 2rem 1.5rem; display: grid; gap: 1.5rem; align-items: center; }
+  @media (min-width: 800px) { .picker { grid-template-columns: 1fr 1fr; padding: 2.5rem; } }
+  .picker h2 { margin-bottom: .5rem; }
+  .sizes { display: flex; flex-wrap: wrap; gap: .5rem; border: 0; padding: 0; margin: 0 0 1.25rem; }
+  .sizes legend { font-weight: 800; margin-bottom: .5rem; }
+  .sizes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .sizes label { display: inline-block; margin: 0; padding: .55rem 1rem; border: 2px solid #9C60A8; border-radius: 999px; cursor: pointer; font-weight: 800; }
+  .sizes input:checked + label { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .sizes input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .grid { columns: 2 200px; column-gap: 1rem; }
+  .card { break-inside: avoid; margin-bottom: 1rem; background: #fff; border-radius: 24px; overflow: hidden; padding-bottom: 1rem; }
+  .card p { font-weight: 800; margin: .75rem 1rem .6rem; }
+  .card .btn { margin-inline: 1rem; font-size: .9375rem; padding: .65rem 1rem; }
+</style>
+</head>
+<body>
+<div class="note">Mockup I2 — "Occasions". Ideas from Lola's + Magnolia + Milk Bar: notice bar, two order paths, occasion row, reasons row, guest-count helper. Italic = placeholder. <a href="index.html">All</a></div>
+<div class="notice ph">Notice bar — e.g. "Order at least [X] days before your date". Owner to supply.</div>
+
+<header><div class="wrap"><img src="../../assets/raw/logo/logo-long.png" alt="Mi Cakes"><nav aria-label="Main"><a href="#occ">Occasions</a><a href="#">Gallery</a><a href="#">About</a><a href="#">Contact</a></nav></div></header>
+
+<main>
+  <section class="hero" aria-labelledby="t">
+    <div class="wrap">
+      <h1 id="t">Bringing your imaginations to life</h1>
+      <p class="lede">Choose a cake you love, or bring your own idea. Either way, you'll get your price on WhatsApp.</p>
+      <div class="paths">
+        <a class="path" href="#made"><img src="../../assets/raw/photos/cake-25.jpeg" alt=""><div><h2>Pick from our cakes</h2><p>Real cakes we made for real orders.</p><span class="pill">Browse cakes</span></div></a>
+        <a class="path" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%20have%20my%20own%20cake%20idea.%20Can%20I%20send%20you%20a%20picture%3F"><img src="../../assets/raw/photos/cake-38.jpeg" alt=""><div><h2>Have your own idea?</h2><p>Send us a picture or describe it.</p><span class="pill">Order / Ask price on WhatsApp</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="occ" aria-labelledby="ot">
+    <div class="wrap">
+      <h2 id="ot">Shop by occasion</h2>
+      <div class="occ">
+        <a href="#"><img src="../../assets/raw/photos/cake-01.jpeg" alt=""><span class="ph">Category 1</span></a>
+        <a href="#"><img src="../../assets/raw/photos/cake-12.jpeg" alt=""><span class="ph">Category 2</span></a>
+        <a href="#"><img src="../../assets/raw/photos/cake-38.jpeg" alt=""><span class="ph">Category 3</span></a>
+        <a href="#"><img src="../../assets/raw/photos/cake-25.jpeg" alt=""><span class="ph">Category 4</span></a>
+        <a href="#"><img src="../../assets/raw/photos/cake-50.jpeg" alt=""><span class="ph">Category 5</span></a>
+        <a href="#"><img src="../../assets/raw/photos/cake-01.jpeg" alt=""><span class="ph">Category 6</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rt">
+    <div class="wrap">
+      <h2 id="rt">Why order from Mi Cakes</h2>
+      <div class="reasons">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v3M5 21h14M6 21v-7h12v7M6 14c2 1.5 4 1.5 6 0s4-1.5 6 0"/></svg><h3>Made to your idea</h3><p>Every cake is designed for your celebration.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12Z"/></svg><h3>Order in one chat</h3><p>Tap a cake and the message is written for you.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/></svg><h3>A price for your cake</h3><p>We quote after we know your size, date and design.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/></svg><h3>Real photos</h3><p>Every cake you see here is one we made.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="pt" style="background:#F6BAD8">
+    <div class="wrap">
+      <div class="picker">
+        <div>
+          <h2 id="pt">How many people?</h2>
+          <p>Tell us your guest count and we'll suggest a size and price on WhatsApp.</p>
+        </div>
+        <form id="guests" action="#">
+          <fieldset class="sizes">
+            <legend>Guests <span class="ph" style="font-weight:400">(bands are placeholders — owner to confirm)</span></legend>
+            <input type="radio" name="g" id="g1" value="up to 10" checked><label for="g1">Up to 10</label>
+            <input type="radio" name="g" id="g2" value="11–25"><label for="g2">11–25</label>
+            <input type="radio" name="g" id="g3" value="26–50"><label for="g3">26–50</label>
+            <input type="radio" name="g" id="g4" value="more than 50"><label for="g4">More than 50</label>
+          </fieldset>
+          <a class="btn" id="g-go" href="#">Order / Ask price on WhatsApp</a>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="made" aria-labelledby="mt">
+    <div class="wrap">
+      <h2 id="mt">Recently made</h2>
+      <div class="grid">
+        <div class="card"><img src="../../assets/raw/photos/cake-50.jpeg" alt="Red heart cake with roses"><p>Red heart cake with roses</p><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Red%20heart%20cake%20with%20roses">Order / Ask price on WhatsApp</a></div>
+        <div class="card"><img src="../../assets/raw/photos/cake-12.jpeg" alt="Two-tier rose cake"><p>Two-tier rose cake</p><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Two-tier%20rose%20cake">Order / Ask price on WhatsApp</a></div>
+        <div class="card"><img src="../../assets/raw/photos/cake-01.jpeg" alt="Pink butterfly cake"><p>Pink butterfly cake</p><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Pink%20butterfly%20cake">Order / Ask price on WhatsApp</a></div>
+        <div class="card"><img src="../../assets/raw/photos/cake-25.jpeg" alt="Cream cake with red hearts"><p>Cream cake with red hearts</p><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Cream%20cake%20with%20red%20hearts">Order / Ask price on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div><h3>Mi Cakes</h3><p>Bringing Your Imaginations to Life</p></div><div><h3>Where</h3><p class="ph">City / delivery areas</p></div><div><h3>Hours</h3><p class="ph">Opening hours</p></div></div></footer>
+<div class="wa-bar"><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake.">Order / Ask price on WhatsApp</a></div>
+
+<script>
+  const go = document.getElementById("g-go");
+  const update = () => {
+    const g = document.querySelector('#guests input:checked').value;
+    go.href = "https://wa.me/?text=" + encodeURIComponent(`Hi Mi Cakes, I'd like to order a cake for ${g} people. Can you suggest a size and price?`);
+  };
+  document.getElementById("guests").addEventListener("change", update);
+  update();
+</script>
+</body>
+</html>

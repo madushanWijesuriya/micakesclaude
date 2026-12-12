@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CakeFilters from '../../components/CakeFilters.astro';
+import CustomCakePanel from '../../components/CustomCakePanel.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import { CAKES_INDEX } from '../../data/cakes';
+---
+
+<BaseLayout
+  title={CAKES_INDEX.title}
+  description={CAKES_INDEX.description}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Cakes', path: '/cakes/' },
+  ]}
+>
+  <PageTitle h1={CAKES_INDEX.h1} lede={CAKES_INDEX.intro} />
+
+  <section class="container-page mt-8">
+    <CustomCakePanel />
+  </section>
+
+  <section class="container-page mt-8">
+    <CakeFilters />
+  </section>
+</BaseLayout>

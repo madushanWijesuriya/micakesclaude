@@ -1,0 +1,148 @@
+---
+// DESIGN.md "Filter panel" + "Cake card" grid for /cakes/. Every cake is in the HTML, so search engines and
+// no-JS visitors see all of them; the script only hides cards that do not match. Without JS the Cakes chips
+// are links to the category pages and the Flavour and Icing groups stay hidden.
+import { SHOWN_CATEGORIES, cakes } from '../data/cakes';
+import { FLAVOURS, ICINGS } from '../data/menu';
+import { resultLine, valueOf } from '../lib/cake-filter';
+import { generalMessage } from '../lib/whatsapp';
+import CakeCard from './CakeCard.astro';
+import CategoryChips from './CategoryChips.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const groups = [
+  { key: 'cat', label: 'Cakes', chips: SHOWN_CATEGORIES.map((c) => ({ name: c.name, value: c.slug })) },
+  { key: 'flavour', label: 'Flavour', chips: FLAVOURS.map((f) => ({ name: f, value: valueOf(f) })) },
+  { key: 'icing', label: 'Icing', chips: ICINGS.map((i) => ({ name: i, value: valueOf(i) })) },
+];
+const chip =
+  'inline-flex min-h-11 items-center rounded-full bg-lavender px-4 py-[0.45rem] font-bold text-ink hover:bg-pink aria-pressed:bg-plum aria-pressed:text-white aria-pressed:hover:bg-plum';
+---
+
+<div data-cake-filters>
+  <div class="rounded-[20px] bg-white p-5">
+    <div data-filters-nojs>
+      <CategoryChips current="" on="white" />
+    </div>
+    <div data-filters-js hidden class="flex flex-col gap-5">
+      {
+        groups.map((g) => (
+          <div role="group" aria-labelledby={`filter-label-${g.key}`}>
+            <p id={`filter-label-${g.key}`} class="mb-2 text-sm font-bold text-plum">{g.label}</p>
+            <div class="flex flex-wrap gap-2">
+              {g.chips.map((c) => (
+                <button type="button" class={chip} aria-pressed="false" data-filter={g.key} data-value={c.value} data-name={c.name}>
+                  {c.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <p data-filter-result aria-live="polite" class="mt-4 mb-0 font-bold text-plum">{resultLine(cakes.length, '')}</p>
+
+  <div data-filter-empty hidden class="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-white p-5">
+    <div class="min-w-0 flex-[1_1_280px]">
+      <h2 class="m-0 font-sans text-lg leading-[1.35] font-bold text-plum">Nothing matches that yet</h2>
+      <p class="mt-1 mb-0">Every design is made to order. Tell us what you have in mind on WhatsApp, or plan a custom cake.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <WhatsAppButton message={generalMessage()} />
+      <button
+        type="button"
+        data-order-sheet="custom"
+        class="inline-flex min-h-12 items-center rounded-full border-2 border-plum bg-white px-5 font-bold text-plum"
+      >
+        Plan a custom cake
+      </button>
+      <button type="button" data-filter-clear class="inline-flex min-h-12 items-center rounded-full bg-lavender px-5 font-bold text-ink hover:bg-pink">
+        Clear filters
+      </button>
+    </div>
+  </div>
+
+  <ul class="mt-6 grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
+    {
+      cakes.map((cake) => (
+        <li class="flex" data-filter-card>
+          <CakeCard cake={cake} heading="h2" />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  import { business } from '../data/business';
+  import { cakeMatches, filtersQuery, infoLine, parseFilters, resultLine, type Filters } from '../lib/cake-filter';
+  import { cakeFlavourMessage, cakeMessage, whatsappLink } from '../lib/whatsapp';
+
+  const root = document.querySelector<HTMLElement>('[data-cake-filters]');
+  const number = business.whatsapp;
+
+  if (root) {
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const values = (key: keyof Filters) => chips.filter((c) => c.dataset.filter === key).map((c) => c.dataset.value ?? '');
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-filter-card]')];
+    const result = root.querySelector<HTMLElement>('[data-filter-result]')!;
+    const empty = root.querySelector<HTMLElement>('[data-filter-empty]')!;
+
+    root.querySelector<HTMLElement>('[data-filters-nojs]')!.hidden = true;
+    root.querySelector<HTMLElement>('[data-filters-js]')!.hidden = false;
+
+    let filters = parseFilters(location.search, { cat: values('cat'), flavour: values('flavour'), icing: values('icing') });
+
+    const render = () => {
+      for (const c of chips) c.setAttribute('aria-pressed', String(filters[c.dataset.filter as keyof Filters] === c.dataset.value));
+      const flavourName = chips.find((c) => c.dataset.filter === 'flavour' && c.dataset.value === filters.flavour)?.dataset.name ?? '';
+
+      let count = 0;
+      for (const li of cards) {
+        const card = li.querySelector<HTMLElement>('[data-cake]')!;
+        const cake = {
+          category: card.dataset.category ?? '',
+          icing: card.dataset.icing ?? '',
+          flavour: card.dataset.flavour,
+          sizes: card.dataset.sizes?.split('|'),
+        };
+        const show = cakeMatches(cake, filters);
+        li.hidden = !show;
+        if (!show) continue;
+        count++;
+
+        card.querySelector('[data-info]')!.textContent = infoLine(cake, flavourName);
+        // A plain cake already is its flavour; a design takes the picked one in the WhatsApp message and the order sheet.
+        const link = card.querySelector<HTMLAnchorElement>('a[data-order-sheet]');
+        if (link && number && !cake.flavour) {
+          const name = link.dataset.orderName ?? '';
+          link.href = whatsappLink(number, flavourName ? cakeFlavourMessage(name, flavourName) : cakeMessage(name));
+          if (flavourName) link.dataset.orderFlavour = flavourName;
+          else delete link.dataset.orderFlavour;
+        }
+      }
+
+      result.textContent = resultLine(count, flavourName);
+      empty.hidden = count > 0;
+      history.replaceState(null, '', `${location.pathname}${filtersQuery(filters)}`);
+    };
+
+    root.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      const chip = target.closest<HTMLButtonElement>('[data-filter]');
+      if (chip) {
+        const key = chip.dataset.filter as keyof Filters;
+        filters = { ...filters, [key]: filters[key] === chip.dataset.value ? '' : (chip.dataset.value ?? '') };
+        render();
+      } else if (target.closest('[data-filter-clear]')) {
+        filters = { cat: '', flavour: '', icing: '' };
+        render();
+        root.querySelector<HTMLElement>('[data-filter]')?.focus();
+      }
+    });
+
+    render();
+  }
+</script>

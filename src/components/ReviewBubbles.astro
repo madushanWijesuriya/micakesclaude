@@ -1,0 +1,27 @@
+---
+// DESIGN.md "Reviews": white chat bubbles. Renders nothing until real reviews exist (T09).
+import { reviews } from '../data/reviews';
+---
+
+{
+  reviews.length > 0 && (
+    <section class="container-page mt-16" data-reviews>
+      <h2>What our customers say</h2>
+      <ul class="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(260px,1fr))]">
+        {reviews.map((review) => (
+          <li class="flex flex-col gap-[10px]">
+            <p class="rounded-[20px] rounded-bl-[6px] bg-white px-5 py-[18px] text-[1.0625rem] text-ink shadow-[0_6px_16px_-10px_rgba(123,68,156,.5)]">
+              {review.text}
+            </p>
+            <p class="flex items-center gap-[10px] pl-[6px] font-bold">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-pink text-plum" aria-hidden="true">
+                {review.name.charAt(0)}
+              </span>
+              {review.name}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

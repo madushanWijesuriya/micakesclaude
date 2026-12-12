@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CakeCard from '../components/CakeCard.astro';
+import CategoryChips from '../components/CategoryChips.astro';
+import HeroSlideshow from '../components/HeroSlideshow.astro';
+import OrderSteps from '../components/OrderSteps.astro';
+import ReviewBubbles from '../components/ReviewBubbles.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { HOME, heroSlides, recentCakes } from '../data/home';
+---
+
+<BaseLayout title={HOME.title} description={HOME.description}>
+  <!-- DESIGN.md "Hero (Home)": plum rounded panel; text, then the cutout slideshow (wraps below on phones). -->
+  <section class="container-page pt-2">
+    <div data-hero class="on-dark flex flex-wrap items-center gap-8 rounded-[28px] bg-plum px-6 py-8 text-on-dark min-[700px]:px-10 min-[700px]:py-12">
+      <div class="min-w-0 flex-[1_1_340px]">
+        <p class="mb-3 inline-block rounded-full bg-pink/18 px-[14px] py-[6px] text-sm font-bold text-pink">{HOME.heroTag}</p>
+        <h1 class="h1-home">{HOME.h1}</h1>
+        <p class="mt-4 mb-7 max-w-[42ch] text-lg">{HOME.lede}</p>
+        <WhatsAppButton />
+      </div>
+      <div class="flex min-w-0 flex-[1_1_300px] justify-center">
+        <HeroSlideshow cakes={heroSlides} />
+      </div>
+    </div>
+  </section>
+
+  <OrderSteps />
+
+  <section class="container-page mt-16">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <h2 class="mb-0">Recently made</h2>
+      <a href="/cakes/" class="inline-flex min-h-11 items-center font-bold text-purple underline">See all cakes</a>
+    </div>
+    <p class="mb-6 max-w-[62ch]">{HOME.recentIntro}</p>
+    <CategoryChips current="" />
+    <ul
+      class="mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto [scrollbar-width:none] min-[760px]:grid min-[760px]:grid-cols-4 min-[760px]:gap-4 min-[760px]:overflow-visible"
+    >
+      {
+        recentCakes.map((cake) => (
+          <li class="flex w-[78%] shrink-0 snap-start min-[760px]:w-auto">
+            <CakeCard cake={cake} sizes="(min-width: 1120px) 260px, (min-width: 760px) 22vw, 72vw" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ReviewBubbles />
+</BaseLayout>

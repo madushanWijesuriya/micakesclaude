@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup B — Cake wall · Mi Cakes (throwaway)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #7B449C; --deep: #43215A; --pink: #F6BAD8; --lilac: #D6A8D0; --lavender: #F0E4F0; --ink: #2A1533;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Raleway, sans-serif; color: var(--ink); background: #fff; line-height: 1.6; font-size: 1.0625rem; }
+  img { display: block; max-width: 100%; }
+  a:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+  .wrap { width: min(1200px, 100% - 2rem); margin-inline: auto; }
+  .note { background: var(--ink); color: #fff; font-size: .8125rem; text-align: center; padding: .4rem 1rem; }
+  .placeholder { font-style: italic; opacity: .8; }
+  h1, h2 { font-family: "Young Serif", serif; font-weight: 400; line-height: 1.1; }
+
+  header { background: var(--deep); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: .75rem; }
+  header .logo { background: #fff; border-radius: 10px; padding: .35rem .6rem; }
+  header .logo img { height: 34px; width: auto; }
+  header a.wa { color: #fff; font-weight: 700; text-decoration: none; font-size: .9375rem; }
+
+  .btn { display: inline-block; background: var(--pink); color: var(--deep); font-weight: 700; text-decoration: none;
+         padding: .85rem 1.4rem; border-radius: 6px; }
+  .btn:hover { background: #fff; }
+  .btn.dark { background: var(--plum); color: #fff; }
+  .btn.dark:hover { background: var(--deep); }
+
+  /* Hero: a wall of real orders, headline sits on the deep plum below it */
+  .hero { background: var(--deep); color: #fff; padding-bottom: 3rem; }
+  .strip { display: grid; grid-auto-flow: column; grid-auto-columns: 42vw; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+  @media (min-width: 800px) { .strip { grid-auto-columns: 1fr; overflow: visible; } }
+  .strip img { aspect-ratio: 3/4; object-fit: cover; width: 100%; scroll-snap-align: start; }
+  .strip img:nth-child(even) { margin-top: 2.5rem; }
+  .hero-copy { margin-top: -1.5rem; position: relative; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); margin: 0 0 1rem; max-width: 14ch; }
+  .hero p { max-width: 46ch; margin: 0 0 1.75rem; color: #eedcf3; font-size: 1.125rem; }
+
+  section { padding-block: 4rem; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.75rem); margin: 0 0 1.75rem; color: var(--deep); }
+
+  .tiles { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 800px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+  .tile { position: relative; display: block; border-radius: 8px; overflow: hidden; color: #fff; text-decoration: none; }
+  .tile img { aspect-ratio: 3/4; object-fit: cover; width: 100%; transition: transform .4s; }
+  .tile:hover img { transform: scale(1.04); }
+  .tile span { position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem 1rem; font-family: "Young Serif", serif; font-size: 1.35rem;
+               background: linear-gradient(transparent, rgba(67,33,90,.9)); }
+
+  .gallery { background: var(--lavender); }
+  .grid { columns: 2 220px; column-gap: 1rem; }
+  .item { break-inside: avoid; margin-bottom: 1rem; background: #fff; border-radius: 8px; overflow: hidden; }
+  .item img { width: 100%; }
+  .item div { padding: .9rem 1rem 1rem; }
+  .item p { margin: 0 0 .75rem; font-weight: 600; }
+  .item .btn { padding: .6rem 1rem; font-size: .9rem; }
+
+  .say { display: grid; gap: 2rem; }
+  @media (min-width: 800px) { .say { grid-template-columns: 1fr 1fr; } }
+  .say blockquote { margin: 0; font-family: "Young Serif", serif; font-size: 1.5rem; line-height: 1.35; color: var(--plum); }
+  .say cite { display: block; margin-top: .75rem; font-family: Raleway, sans-serif; font-size: 1rem; color: var(--ink); font-style: normal; }
+
+  footer { background: var(--deep); color: #eedcf3; padding-block: 3rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; align-items: center; }
+  footer p { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) { .tile img { transition: none; } }
+</style>
+</head>
+<body>
+<div class="note">Throwaway mockup B — "Cake wall". Text in <em>italics</em> is placeholder until the owner supplies it.</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="../assets/raw/logo/logo-long.png" alt="Mi Cakes home"></a>
+    <a class="wa" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake.">WhatsApp us</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title" style="padding-top:0">
+    <div class="strip">
+      <img src="../assets/raw/photos/cake-01.jpeg" alt="Pink butterfly birthday cake">
+      <img src="../assets/raw/photos/cake-50.jpeg" alt="Red heart cake with roses">
+      <img src="../assets/raw/photos/cake-12.jpeg" alt="Two-tier rose cake">
+      <img src="../assets/raw/photos/cake-38.jpeg" alt="Gym theme cake">
+      <img src="../assets/raw/photos/cake-25.jpeg" alt="Cream cake with red hearts">
+    </div>
+    <div class="wrap hero-copy">
+      <h1 id="hero-title">Bringing your imaginations to life</h1>
+      <p>Every cake here was made for a real order. Show us the one you like, or tell us your own idea.</p>
+      <a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake.">Order / Ask price on WhatsApp</a>
+    </div>
+  </section>
+
+  <section aria-labelledby="cats-title">
+    <div class="wrap">
+      <h2 id="cats-title">Find your cake</h2>
+      <div class="tiles">
+        <a class="tile" href="#"><img src="../assets/raw/photos/cake-01.jpeg" alt=""><span class="placeholder">Category 1</span></a>
+        <a class="tile" href="#"><img src="../assets/raw/photos/cake-12.jpeg" alt=""><span class="placeholder">Category 2</span></a>
+        <a class="tile" href="#"><img src="../assets/raw/photos/cake-38.jpeg" alt=""><span class="placeholder">Category 3</span></a>
+        <a class="tile" href="#"><img src="../assets/raw/photos/cake-25.jpeg" alt=""><span class="placeholder">Category 4</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" aria-labelledby="gal-title">
+    <div class="wrap">
+      <h2 id="gal-title">Recent orders</h2>
+      <div class="grid">
+        <div class="item"><img src="../assets/raw/photos/cake-50.jpeg" alt="Red heart birthday cake with cream roses"><div><p>Red heart cake with roses</p>
+          <a class="btn dark" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Red%20heart%20cake%20with%20roses">Order / Ask price on WhatsApp</a></div></div>
+        <div class="item"><img src="../assets/raw/photos/cake-25.jpeg" alt="Cream cake with red hearts and gold pearls"><div><p>Cream cake with red hearts</p>
+          <a class="btn dark" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Cream%20cake%20with%20red%20hearts">Order / Ask price on WhatsApp</a></div></div>
+        <div class="item"><img src="../assets/raw/photos/cake-12.jpeg" alt="Two-tier white cake with red and white roses"><div><p>Two-tier rose cake</p>
+          <a class="btn dark" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Two-tier%20rose%20cake">Order / Ask price on WhatsApp</a></div></div>
+        <div class="item"><img src="../assets/raw/photos/cake-38.jpeg" alt="Gym-themed birthday cake"><div><p>Gym theme cake</p>
+          <a class="btn dark" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Gym%20theme%20cake">Order / Ask price on WhatsApp</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="say-title">
+    <div class="wrap">
+      <h2 id="say-title">From our customers</h2>
+      <div class="say">
+        <blockquote><span class="placeholder">Customer review — owner to supply.</span><cite class="placeholder">Name</cite></blockquote>
+        <blockquote><span class="placeholder">Customer review — owner to supply.</span><cite class="placeholder">Name</cite></blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Mi Cakes · <span class="placeholder">City / delivery areas</span> · <span class="placeholder">Hours</span></p>
+    <a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake.">Order / Ask price on WhatsApp</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+---
+// DESIGN.md "Hero (Home)": cake cutouts that cross-fade (0.8s) every 4s in a fixed 1:1.05 box, with a dot per
+// slide and a pause/play button. Only the first image loads eagerly; the rest wait in data-src until the page has
+// loaded. Under prefers-reduced-motion it starts paused (global.css also drops the fade).
+import { getImage } from 'astro:assets';
+import type { Cake } from '../data/cakes';
+import { cutoutImage } from '../lib/cutouts';
+
+interface Props {
+  cakes: Cake[];
+}
+const { cakes } = Astro.props;
+
+const sizes = '(min-width: 700px) 420px, 260px';
+const slides = await Promise.all(
+  cakes.map(async (cake) => {
+    const img = await getImage({ src: cutoutImage(cake.cutout ?? ''), widths: [260, 420, 520, 840], format: 'webp' });
+    return { cake, img };
+  }),
+);
+// Plain <img> from getImage() on purpose (SEO #11 still met: WebP, width/height, alt): Astro <Image> cannot
+// hold the real file back in data-src.
+// 1×1 transparent GIF: keeps waiting slides valid <img>s without fetching the real file early.
+const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+const controls = slides.length > 1;
+---
+
+<div data-hero-slideshow class="mx-auto w-full max-w-[420px] max-[699px]:max-w-[260px]" role="group" aria-roledescription="carousel" aria-label="Cakes we have made">
+  <div class="relative aspect-[1/1.05] w-full">
+    {
+      slides.map(({ cake, img }, i) =>
+        i === 0 ? (
+          <img
+            src={img.src}
+            srcset={img.srcSet.attribute}
+            sizes={sizes}
+            width={img.attributes.width}
+            height={img.attributes.height}
+            alt={cake.alt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            data-slide
+            data-active
+            class="cutout-shadow-dark absolute inset-0 h-full w-full object-contain object-bottom opacity-0 transition-opacity duration-[800ms] data-[active]:opacity-100"
+          />
+        ) : (
+          <img
+            src={BLANK}
+            data-src={img.src}
+            data-srcset={img.srcSet.attribute}
+            sizes={sizes}
+            width={img.attributes.width}
+            height={img.attributes.height}
+            alt={cake.alt}
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            data-slide
+            class="cutout-shadow-dark absolute inset-0 h-full w-full object-contain object-bottom opacity-0 transition-opacity duration-[800ms] data-[active]:opacity-100"
+          />
+        ),
+      )
+    }
+  </div>
+  {
+    controls && (
+      <div class="mt-2 flex items-center justify-center gap-[6px]">
+        {slides.map((_, i) => (
+          <button
+            type="button"
+            data-slide-dot
+            aria-label={`Show cake ${i + 1} of ${slides.length}`}
+            aria-current={i === 0 ? 'true' : 'false'}
+            class="group inline-flex h-7 w-7 items-center justify-center"
+          >
+            <span class="block h-2 w-2 rounded-full bg-pink/40 transition-[width] duration-300 group-aria-[current=true]:w-[18px] group-aria-[current=true]:bg-pink" />
+          </button>
+        ))}
+        <button
+          type="button"
+          data-slideshow-toggle
+          aria-label="Pause cake slideshow"
+          class="ml-[6px] inline-flex h-9 w-9 items-center justify-center rounded-full bg-pink/18 text-pink"
+        >
+          <svg data-icon-pause width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor" />
+            <rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor" />
+          </svg>
+          <svg data-icon-play class="hidden" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M3 1.5v11l9-5.5z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  const show = document.querySelector<HTMLElement>('[data-hero-slideshow]');
+  if (show) {
+    const slides = [...show.querySelectorAll<HTMLImageElement>('[data-slide]')];
+    const dots = [...show.querySelectorAll<HTMLButtonElement>('[data-slide-dot]')];
+    const toggle = show.querySelector<HTMLButtonElement>('[data-slideshow-toggle]');
+    let index = 0;
+    let playing = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const loadRest = () => {
+      for (const img of slides) {
+        if (!img.dataset.src) continue;
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+        delete img.dataset.srcset;
+      }
+    };
+    if (document.readyState === 'complete') loadRest();
+    else window.addEventListener('load', loadRest, { once: true });
+
+    const go = (next: number) => {
+      index = next;
+      slides.forEach((img, i) => {
+        img.toggleAttribute('data-active', i === index);
+        if (i === index) img.removeAttribute('aria-hidden');
+        else img.setAttribute('aria-hidden', 'true');
+      });
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+    };
+
+    const setPlaying = (on: boolean) => {
+      playing = on;
+      if (!toggle) return;
+      toggle.setAttribute('aria-label', on ? 'Pause cake slideshow' : 'Play cake slideshow');
+      toggle.querySelector('[data-icon-pause]')?.classList.toggle('hidden', !on);
+      toggle.querySelector('[data-icon-play]')?.classList.toggle('hidden', on);
+    };
+
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        setPlaying(false);
+        go(i);
+      }),
+    );
+    toggle?.addEventListener('click', () => setPlaying(!playing));
+    setPlaying(playing);
+
+    if (slides.length > 1) {
+      window.setInterval(() => {
+        if (playing) go((index + 1) % slides.length);
+      }, 4000);
+    }
+  }
+</script>

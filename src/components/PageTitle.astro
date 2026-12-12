@@ -1,0 +1,17 @@
+---
+// DESIGN.md "Page-title panel": plum rounded panel with the h1 in white and a lede in on-dark.
+// The optional default slot holds a WhatsApp button.
+interface Props {
+  h1: string;
+  lede: string;
+}
+const { h1, lede } = Astro.props;
+---
+
+<section class="container-page pt-2">
+  <div class="on-dark rounded-[28px] bg-plum px-6 py-8 text-on-dark min-[700px]:p-10">
+    <h1>{h1}</h1>
+    <p class="mt-4 max-w-[58ch] text-lg">{lede}</p>
+    {Astro.slots.has('default') && <div class="mt-6"><slot /></div>}
+  </div>
+</section>

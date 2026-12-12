@@ -1,0 +1,301 @@
+---
+// DESIGN.md "Order sheet" and "Custom cake". One native <dialog> per page (BaseLayout). Any element with
+// `data-order-sheet` opens it:
+//   data-order-sheet="cake"    a card's WhatsApp link; also data-order-name (the title) and data-order-kind
+//                              (cake | plain | cupcakes | bento, picks the sizes). data-order-sizes-allowed="1kg|…"
+//                              hides the sizes that design cannot be made in. The link's own ?text= is the
+//                              first message line, so a card keeps working as a plain wa.me link without JS.
+//                              data-order-flavour="<flavour>" marks a card whose flavour is already set
+//                              (plain cakes, Flavours cards): the Flavour chips are hidden.
+//   data-order-sheet="custom"  "Plan a custom cake": occasion and idea, then the same fields.
+// Nothing is stored or sent anywhere: the answers only go into the wa.me link.
+import { FLAVOURS, IDEA_MAX, MESSAGE_ON_CAKE_MAX, OCCASIONS, sizesFor } from '../data/menu';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const sizeSets = (['cake', 'cupcakes', 'bento'] as const).map((kind) => ({ kind, sizes: sizesFor(kind) }));
+const label = 'mb-2 block text-sm font-bold text-plum';
+const chip =
+  'inline-flex min-h-11 items-center rounded-full bg-lavender px-4 py-[0.45rem] font-bold text-ink hover:bg-pink aria-pressed:bg-plum aria-pressed:text-white';
+const field = 'block min-h-12 w-full rounded-[14px] border-2 border-lilac bg-white px-3 text-base text-ink';
+const hint = 'mt-1 text-sm text-ink';
+---
+
+<dialog data-order-dialog aria-labelledby="order-sheet-title" aria-modal="true" class="sheet">
+  <div class="flex flex-col gap-5 p-5 min-[700px]:p-6">
+    <div class="flex items-center gap-3">
+      <span data-order-thumb class="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[14px] bg-white"></span>
+      <span data-order-custom-icon hidden class="h-[72px] w-[72px] shrink-0 rounded-[14px] bg-lavender p-4 text-purple">
+      <svg
+        class="h-full w-full"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        ><path d="M4 20h16M5 20v-6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M5 15.5c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0 2.3 1 3.5 0 2.3-1 3.5 0M12 12V9M12 6.5c.8-.8.8-1.7 0-2.5-.8.8-.8 1.7 0 2.5Z"
+        ></path></svg
+      >
+      </span>
+      <h2 id="order-sheet-title" data-order-title class="m-0 flex-1 font-sans text-xl leading-[1.35] font-bold text-plum">Order a cake</h2>
+      <button
+        type="button"
+        data-order-close
+        aria-label="Close"
+        class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-lavender text-plum"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"
+          ><path d="M6 6l12 12M18 6 6 18"></path></svg
+        >
+      </button>
+    </div>
+
+    <div data-order-custom-only hidden class="flex flex-col gap-5">
+      <div role="group" aria-labelledby="order-occasion-label">
+        <p id="order-occasion-label" class={label}>Occasion</p>
+        <div class="flex flex-wrap gap-2">
+          {OCCASIONS.map((o) => <button type="button" class={chip} aria-pressed="false" data-chip="occasion" data-value={o}>{o}</button>)}
+        </div>
+      </div>
+      <div>
+        <label for="order-idea" class={label}>Your idea</label>
+        <textarea id="order-idea" data-order-field="idea" maxlength={IDEA_MAX} rows="4" aria-describedby="order-idea-hint" class:list={[field, 'py-2']}
+        ></textarea>
+        <p id="order-idea-hint" class={hint}>After WhatsApp opens, send us a photo of the design you like.</p>
+      </div>
+    </div>
+
+    <div data-order-flavours role="group" aria-labelledby="order-flavour-label">
+      <p id="order-flavour-label" class={label}>Flavour</p>
+      <div class="flex flex-wrap gap-2">
+        {FLAVOURS.map((f) => <button type="button" class={chip} aria-pressed="false" data-chip="flavour" data-value={f}>{f}</button>)}
+      </div>
+    </div>
+
+    {
+      sizeSets.map(({ kind, sizes }) => (
+        <div data-order-sizes={kind} hidden={kind !== 'cake'} role="group" aria-labelledby={`order-size-label-${kind}`}>
+          <p id={`order-size-label-${kind}`} class={label}>Size</p>
+          <div class="flex flex-wrap gap-2">
+            {sizes.map((s) => (
+              <button type="button" class={chip} aria-pressed="false" data-chip="size" data-value={s}>
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+
+    <div>
+      <label for="order-date" class={label}>Date</label>
+      <input id="order-date" type="date" data-order-field="date" aria-describedby="order-date-hint order-date-note" class={field} />
+      <p id="order-date-hint" class={hint}>Please order at least 4 days ahead</p>
+      <p id="order-date-note" data-order-date-note aria-live="polite" class="mt-1 text-sm font-bold text-plum"></p>
+    </div>
+
+    <div>
+      <label for="order-cake-message" class={label}>Message on the cake</label>
+      <input id="order-cake-message" type="text" data-order-field="messageOnCake" maxlength={MESSAGE_ON_CAKE_MAX} class={field} />
+    </div>
+
+    <div role="group" aria-labelledby="order-fulfilment-label">
+      <p id="order-fulfilment-label" class={label}>Delivery or pickup</p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class={chip} aria-pressed="false" data-chip="fulfilment" data-value="delivery">Delivery</button>
+        <button type="button" class={chip} aria-pressed="false" data-chip="fulfilment" data-value="pickup">Pickup in Nugegoda</button>
+      </div>
+      <div data-order-area hidden class="mt-3">
+        <label for="order-area" class={label}>Delivery area</label>
+        <input id="order-area" type="text" data-order-field="area" autocomplete="address-level2" class={field} />
+      </div>
+    </div>
+
+    <div>
+      <p class={label}>Your WhatsApp message</p>
+      <p data-order-preview class="m-0 rounded-[14px] bg-lavender p-4 break-words whitespace-pre-line text-ink"></p>
+    </div>
+
+    <div>
+      <WhatsAppButton data-order-send />
+      <p class="mt-3 text-sm text-ink">Only the cake is needed. We will ask about anything you leave out.</p>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  /* Phones: a bottom sheet. From 700px: a centred card. */
+  .sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 92vh;
+    overflow-y: auto;
+    border: 0;
+    padding: 0;
+    border-radius: 24px 24px 0 0;
+    background: var(--color-white);
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 700px) {
+    .sheet {
+      inset: 0;
+      margin: auto;
+      max-width: 560px;
+      height: fit-content;
+      border-radius: 24px;
+    }
+  }
+
+  .sheet::backdrop {
+    background: rgb(42 21 51 / 0.55);
+  }
+</style>
+
+<script>
+  import { business } from '../data/business';
+  import type { OrderKind } from '../data/menu';
+  import { cakeMessage, customOrderMessage, minOrderDate, orderMessage, whatsappLink } from '../lib/whatsapp';
+
+  const dialog = document.querySelector<HTMLDialogElement>('[data-order-dialog]');
+  const number = business.whatsapp;
+
+  // No <dialog> support: the card links stay plain wa.me links.
+  if (dialog && typeof dialog.showModal === 'function' && number) {
+    const $ = <T extends Element>(sel: string) => dialog.querySelector<T>(sel)!;
+    const title = $<HTMLElement>('[data-order-title]');
+    const thumb = $<HTMLElement>('[data-order-thumb]');
+    const customIcon = $<HTMLElement>('[data-order-custom-icon]');
+    const customOnly = $<HTMLElement>('[data-order-custom-only]');
+    const flavours = $<HTMLElement>('[data-order-flavours]');
+    const sizeSets = [...dialog.querySelectorAll<HTMLElement>('[data-order-sizes]')];
+    const area = $<HTMLElement>('[data-order-area]');
+    const date = $<HTMLInputElement>('[data-order-field="date"]');
+    const dateNote = $<HTMLElement>('[data-order-date-note]');
+    const preview = $<HTMLElement>('[data-order-preview]');
+    const send = $<HTMLAnchorElement>('[data-order-send]');
+    const fields = [...dialog.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-order-field]')];
+    const chips = [...dialog.querySelectorAll<HTMLButtonElement>('[data-chip]')];
+
+    let opener: HTMLElement | null = null;
+    let custom = false;
+    let cakeLine = '';
+    let fixedFlavour = false;
+
+    const picked = (group: string) =>
+      dialog.querySelector<HTMLElement>(`[data-chip="${group}"][aria-pressed="true"]`)?.dataset.value ?? '';
+    const typed = (name: string) => fields.find((f) => f.dataset.orderField === name)?.value ?? '';
+
+    const update = () => {
+      const fulfilment = picked('fulfilment') as '' | 'delivery' | 'pickup';
+      area.hidden = fulfilment !== 'delivery';
+      const details = {
+        flavour: fixedFlavour ? '' : picked('flavour'),
+        size: picked('size'),
+        date: date.value,
+        messageOnCake: typed('messageOnCake'),
+        fulfilment: fulfilment || undefined,
+        area: typed('area'),
+      };
+      const message = custom
+        ? customOrderMessage({ ...details, occasion: picked('occasion'), idea: typed('idea') })
+        : orderMessage(cakeLine, details);
+      preview.textContent = message;
+      send.href = whatsappLink(number, message);
+      dateNote.textContent =
+        date.value && date.value < date.min
+          ? 'That is less than 4 days away. Send it anyway and we will tell you if we can make it.'
+          : '';
+    };
+
+    const open = (from: HTMLElement) => {
+      opener = from;
+      custom = from.dataset.orderSheet === 'custom';
+      const kind = (custom ? 'cake' : (from.dataset.orderKind ?? 'cake')) as OrderKind;
+      const name = from.dataset.orderName ?? '';
+      fixedFlavour = !custom && (kind === 'plain' || Boolean(from.dataset.orderFlavour));
+      const href = from instanceof HTMLAnchorElement ? from.href : '';
+      cakeLine = (href && new URL(href).searchParams.get('text')) || cakeMessage(name);
+
+      // Start fresh every time: nothing is kept between openings.
+      for (const c of chips) c.setAttribute('aria-pressed', 'false');
+      for (const f of fields) f.value = '';
+      date.min = minOrderDate();
+
+      title.textContent = custom ? 'Your custom cake' : name;
+      customOnly.hidden = !custom;
+      customIcon.hidden = !custom;
+      thumb.hidden = custom;
+      thumb.replaceChildren();
+      const img = custom ? null : from.closest('article, figure, [data-order-card]')?.querySelector('img');
+      if (img) {
+        const copy = img.cloneNode() as HTMLImageElement;
+        copy.alt = ''; // The title next to it names the cake.
+        copy.removeAttribute('loading');
+        copy.sizes = '72px';
+        copy.className = 'absolute inset-0 h-full w-full object-contain p-1';
+        thumb.append(copy);
+      }
+      flavours.hidden = fixedFlavour;
+      const sizeKind = kind === 'plain' ? 'cake' : kind;
+      for (const set of sizeSets) set.hidden = set.dataset.orderSizes !== sizeKind;
+      // A tall design cannot be made in the smallest sizes: show only the ones it allows.
+      const allowed = custom ? null : from.dataset.orderSizesAllowed?.split('|');
+      for (const c of chips) if (c.dataset.chip === 'size') c.hidden = Boolean(allowed && !allowed.includes(c.dataset.value ?? ''));
+
+      update();
+      dialog.showModal();
+    };
+
+    document.addEventListener('click', (event) => {
+      const mouse = event as MouseEvent;
+      if (mouse.button !== 0 || mouse.ctrlKey || mouse.metaKey || mouse.shiftKey || mouse.altKey) return;
+      const from = (event.target as Element | null)?.closest<HTMLElement>('[data-order-sheet]');
+      if (!from || dialog.contains(from)) return;
+      event.preventDefault();
+      open(from);
+    });
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as Element;
+      if (target === dialog) return dialog.close(); // Backdrop.
+      if (target.closest('[data-order-close]')) return dialog.close();
+      const chip = target.closest<HTMLButtonElement>('[data-chip]');
+      if (!chip) return;
+      const on = chip.getAttribute('aria-pressed') !== 'true';
+      for (const c of chips) if (c.dataset.chip === chip.dataset.chip) c.setAttribute('aria-pressed', 'false');
+      chip.setAttribute('aria-pressed', String(on));
+      update();
+    });
+
+    dialog.addEventListener('input', update);
+
+    // Keep Tab inside the sheet (showModal makes the page inert, but Tab can still leave for the browser UI).
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = [...dialog.querySelectorAll<HTMLElement>('a[href], button, input, textarea')].filter(
+        (el) => el.getClientRects().length > 0,
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Escape closes natively; every way of closing hands focus back to the button that opened it.
+    dialog.addEventListener('close', () => {
+      thumb.replaceChildren();
+      opener?.focus();
+      opener = null;
+    });
+  }
+</script>

@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/* DESIGN.md tokens. Tailwind v4 reads these as theme.extend: bg-plum, text-ink, … */
+@theme {
+  --color-plum: #43215a;
+  --color-purple: #7b449c;
+  --color-purple-mid: #9c60a8;
+  --color-pink: #f6bad8;
+  --color-lilac: #d6a8d0;
+  --color-lavender: #f0e4f0;
+  --color-ink: #2a1533;
+  --color-on-dark: #eedcf3;
+  --color-white: #ffffff;
+
+  --font-serif: 'Young Serif', Georgia, serif;
+  --font-sans: Raleway, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    @apply bg-lavender font-sans text-ink;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2 {
+    @apply font-serif font-normal text-plum;
+    line-height: 1.1;
+  }
+
+  /* Other pages; the Home hero h1 adds .h1-home. */
+  h1 {
+    font-size: clamp(2.4rem, 5vw, 3.2rem);
+    max-width: 14ch;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .on-dark h1,
+  .on-dark h2 {
+    @apply text-white;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-purple);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+@utility h1-home {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  max-width: 12ch;
+}
+
+/* DESIGN.md: the only shadow is the cutout's own. */
+@utility cutout-shadow {
+  filter: drop-shadow(0 12px 12px rgba(67, 33, 90, 0.22));
+}
+
+@utility cutout-shadow-dark {
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.35));
+}

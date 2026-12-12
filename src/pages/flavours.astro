@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageTitle from '../components/PageTitle.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { FLAVOUR_CARDS, ICING_CARDS, SIZE_PILLS } from '../data/flavours';
+import { cakeImage } from '../lib/cake-images';
+import { flavourCardMessage } from '../lib/whatsapp';
+
+// PRD keywords: chocolate cake, butter cake, ribbon cake (proposed, see docs/OWNER-CHECK.md).
+const page = {
+  title: 'Chocolate Cake & Butter Cake Flavours, Nugegoda | Mi Cakes',
+  h1: 'Chocolate cake, butter cake, ribbon cake and more',
+  description:
+    'Cake flavours at Mi Cakes, Nugegoda: chocolate cake, butter cake, ribbon cake, marble and chocolate ganache. Ask on WhatsApp.',
+  intro: 'Any design can be made in any of these flavours, and each one is also sold as a normal cake. Pick one and ask us on WhatsApp.',
+};
+const card = 'rounded-[20px] bg-white';
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Flavours', path: '/flavours/' },
+  ]}
+>
+  <PageTitle h1={page.h1} lede={page.intro} />
+
+  <!-- DESIGN.md "Flavour card": 4:3 slice photo (or "Slice photo coming"), name, owner's text, normal cake note, CTA. -->
+  <section class="container-page mt-8" aria-labelledby="flavours-heading">
+    <h2 id="flavours-heading">Flavours</h2>
+    <ul class="mt-4 grid grid-cols-1 gap-4 min-[700px]:grid-cols-2 min-[900px]:grid-cols-3">
+      {
+        FLAVOUR_CARDS.map((f) => (
+          <li class="flex">
+            <article data-flavour-card={f.name} class:list={[card, 'flex w-full flex-col p-2']}>
+              <div class:list={['relative aspect-[4/3] overflow-hidden rounded-[14px]', f.photo ? 'bg-white' : 'bg-lavender']}>
+                {f.photo ? (
+                  <Image
+                    src={cakeImage(f.photo)}
+                    alt={f.photo.alt}
+                    widths={[320, 480, 720]}
+                    sizes="(min-width: 1120px) 350px, (min-width: 900px) 30vw, (min-width: 700px) 45vw, 92vw"
+                    class="absolute inset-0 h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                ) : (
+                  <p class="absolute inset-0 m-0 flex items-center justify-center p-4 text-center font-bold text-purple">Slice photo coming</p>
+                )}
+              </div>
+              <div class="flex flex-1 flex-col gap-2 px-2 pt-3 pb-2">
+                <h3 class="m-0 font-sans text-xl leading-[1.35] font-bold text-ink">{f.name}</h3>
+                <p data-description class="m-0 text-ink">{f.description ?? 'Description coming'}</p>
+                <p class="m-0 text-sm text-purple">Also sold as a normal cake</p>
+                <WhatsAppButton
+                  message={flavourCardMessage(f.name)}
+                  size="card"
+                  class="mt-auto"
+                  data-order-sheet="cake"
+                  data-order-name={`${f.name} cake`}
+                  data-order-kind="cake"
+                  data-order-flavour={f.name}
+                />
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container-page mt-10" aria-labelledby="icing-heading">
+    <h2 id="icing-heading">Icing</h2>
+    <ul class="mt-4 grid grid-cols-1 gap-4 min-[700px]:grid-cols-2 min-[900px]:grid-cols-4">
+      {
+        ICING_CARDS.map((i) => (
+          <li data-icing-card={i.name} class:list={[card, 'p-5']}>
+            <h3 class="m-0 font-sans text-lg leading-[1.35] font-bold text-ink">{i.name}</h3>
+            <p class="mt-1 mb-0 text-ink">{i.description ?? 'Description coming'}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container-page mt-10" aria-labelledby="sizes-heading">
+    <div class:list={[card, 'p-5']}>
+      <h2 id="sizes-heading">Sizes</h2>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {SIZE_PILLS.map((s) => <li data-size-pill class="inline-flex min-h-10 items-center rounded-full bg-lavender px-4 font-bold text-ink">{s}</li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

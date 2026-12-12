@@ -1,0 +1,9 @@
+---
+// DESIGN.md "WhatsApp button", floating copy: the same default button, fixed 1rem from the bottom-right.
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<!-- Floats over lavender and plum: a white ring keeps the purple focus outline visible on plum. -->
+<div data-floating-whatsapp class="fixed right-4 bottom-4 z-50 [&_a:focus-visible]:shadow-[0_0_0_3px_#fff]">
+  <WhatsAppButton />
+</div>

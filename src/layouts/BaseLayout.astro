@@ -1,0 +1,78 @@
+---
+import '@fontsource/young-serif/400.css';
+import '@fontsource/raleway/400.css';
+import '@fontsource/raleway/600.css';
+import '@fontsource/raleway/700.css';
+import '../styles/global.css';
+import youngSerif400 from '@fontsource/young-serif/files/young-serif-latin-400-normal.woff2?url';
+import raleway400 from '@fontsource/raleway/files/raleway-latin-400-normal.woff2?url';
+import { getImage } from 'astro:assets';
+import logoMain from '../../assets/raw/logo/logo-main.png';
+import { business } from '../data/business';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import OrderSheet from '../components/OrderSheet.astro';
+import { bakerySchema, breadcrumbSchema, type Crumb } from '../lib/schema';
+
+interface Props {
+  /** ≤60 chars, keyword + city (SEO #1). */
+  title: string;
+  /** ≤155 chars (SEO #1). */
+  description: string;
+  /** Every page except Home passes its trail, Home first (SEO #5). */
+  breadcrumbs?: Crumb[];
+  /** Extra page-specific JSON-LD objects (e.g. ImageGallery). */
+  schemas?: object[];
+}
+
+const { title, description, breadcrumbs, schemas: pageSchemas = [] } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL((await getImage({ src: logoMain, format: 'png' })).src, site).href;
+
+const schemas = [
+  bakerySchema(site, ogImage),
+  breadcrumbs ? breadcrumbSchema(breadcrumbs, site) : null,
+  ...pageSchemas,
+].filter(Boolean);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href={(await getImage({ src: logoMain, width: 64, format: 'png' })).src} />
+    <link rel="preload" href={youngSerif400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={raleway400} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <!-- "summary" until page tasks add 1200×630 OG images; the logo is square. -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <SiteHeader />
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <SiteFooter />
+    <FloatingWhatsApp />
+    <OrderSheet />
+  </body>
+</html>

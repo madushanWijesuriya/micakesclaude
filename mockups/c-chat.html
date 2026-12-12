@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C — Chat · Mi Cakes (throwaway)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #7B449C; --mauve: #9C60A8; --pink: #F6BAD8; --lilac: #D6A8D0; --lavender: #F0E4F0;
+    --ink: #33163F; --wa: #17733e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Nunito, sans-serif; color: var(--ink); background: var(--lavender); line-height: 1.6; font-size: 1.0625rem; }
+  img { display: block; max-width: 100%; }
+  a:focus-visible { outline: 3px solid var(--plum); outline-offset: 3px; border-radius: 6px; }
+  .wrap { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+  .note { background: var(--ink); color: #fff; font-size: .8125rem; text-align: center; padding: .4rem 1rem; }
+  .placeholder { font-style: italic; color: #7d6488; }
+
+  header .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
+  header img { height: 40px; width: auto; }
+  header nav { display: flex; gap: 1.25rem; font-weight: 800; font-size: .9375rem; }
+  header nav a { color: var(--ink); text-decoration: none; }
+  @media (max-width: 600px) { header nav { display: none; } }
+
+  .btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--wa); color: #fff; font-weight: 800;
+         text-decoration: none; padding: .9rem 1.4rem; border-radius: 16px; }
+  .btn:hover { background: #105a30; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* Hero: the order already happening — a chat about a real cake */
+  .hero .wrap { display: grid; gap: 2.5rem; align-items: center; padding-block: 2rem 4rem; }
+  @media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; } }
+  h1 { font-weight: 900; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05; margin: 0 0 1rem; color: var(--plum); }
+  .hero p { font-size: 1.1875rem; max-width: 38ch; margin: 0 0 1.75rem; }
+  .chat { background: #fff; border-radius: 28px; padding: 1rem; max-width: 380px; margin-inline: auto; width: 100%;
+          box-shadow: 0 24px 48px -20px rgba(123,68,156,.45); }
+  .chat-top { display: flex; align-items: center; gap: .6rem; padding: .25rem .25rem .9rem; border-bottom: 1px solid var(--lavender); margin-bottom: .9rem; }
+  .chat-top img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--lavender); }
+  .chat-top b { font-size: .95rem; }
+  .bubble { max-width: 82%; padding: .6rem .85rem; border-radius: 16px; margin-bottom: .6rem; font-size: .95rem; line-height: 1.45; }
+  .me { margin-left: auto; background: #DCF5E3; border-bottom-right-radius: 4px; }
+  .me.photo { padding: .35rem; }
+  .me.photo img { border-radius: 12px; aspect-ratio: 3/4; object-fit: cover; }
+  .them { background: var(--lavender); border-bottom-left-radius: 4px; }
+  .bubble { opacity: 0; transform: translateY(8px); animation: pop .4s ease-out forwards; }
+  .bubble:nth-child(2) { animation-delay: .2s; } .bubble:nth-child(3) { animation-delay: .9s; } .bubble:nth-child(4) { animation-delay: 1.8s; }
+  @keyframes pop { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; opacity: 1; transform: none; } }
+
+  section { padding-block: 4rem; }
+  h2 { font-weight: 900; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.15; margin: 0 0 1.5rem; color: var(--plum); }
+
+  .how { background: #fff; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; counter-reset: s; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { counter-increment: s; padding-left: 3.25rem; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+                      background: var(--pink); color: var(--plum); font-weight: 900; display: grid; place-items: center; }
+  .steps b { display: block; font-size: 1.125rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+  .chip { background: #fff; border: 2px solid var(--lilac); border-radius: 999px; padding: .45rem 1rem; text-decoration: none; color: var(--ink); font-weight: 800; }
+  .chip[aria-current] { background: var(--plum); border-color: var(--plum); color: #fff; }
+  .chip.placeholder { font-style: italic; }
+  .row { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; }
+  @media (min-width: 760px) { .row { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; } }
+  .card { background: #fff; border-radius: 22px; padding: .6rem .6rem 1rem; scroll-snap-align: start; }
+  .card img { border-radius: 16px; aspect-ratio: 3/4; object-fit: cover; width: 100%; }
+  .card p { font-weight: 800; margin: .75rem .4rem .6rem; }
+  .card .btn { margin-inline: .4rem; padding: .7rem 1rem; font-size: .9375rem; }
+
+  .reviews { background: var(--pink); }
+  .reviews .them { opacity: 1; transform: none; animation: none; max-width: 520px; background: #fff; font-size: 1.0625rem; padding: 1rem 1.2rem; }
+  .reviews small { display: block; margin-top: .4rem; font-weight: 800; }
+
+  footer { background: var(--plum); color: #fff; padding-block: 2.5rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; align-items: center; }
+  footer p { margin: 0; }
+  footer .placeholder { color: #f3e3f7; }
+</style>
+</head>
+<body>
+<div class="note">Throwaway mockup C — "Chat". Text in <em>italics</em> is placeholder until the owner supplies it.</div>
+
+<header>
+  <div class="wrap">
+    <img src="../assets/raw/logo/logo-long.png" alt="Mi Cakes">
+    <nav aria-label="Main"><a href="#cakes">Cakes</a><a href="#">Gallery</a><a href="#">About</a><a href="#">Contact</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title" style="padding:0">
+    <div class="wrap">
+      <div>
+        <h1 id="hero-title">Bringing your imaginations to life</h1>
+        <p>See a cake you love? Send it to us on WhatsApp. We'll ask your date and size, then quote your price.</p>
+        <a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake.">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>
+          Order / Ask price on WhatsApp
+        </a>
+      </div>
+      <div class="chat" aria-label="Example WhatsApp order chat" role="img">
+        <div class="chat-top"><img src="../assets/raw/logo/logo-main.png" alt=""><b>Mi Cakes</b></div>
+        <div class="bubble me photo"><img src="../assets/raw/photos/cake-01.jpeg" alt=""></div>
+        <div class="bubble me">Hi Mi Cakes, I'd like to order this butterfly cake. What's the price?</div>
+        <div class="bubble them">Lovely choice! Which date do you need it, and for how many people?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How ordering works</h2>
+      <ol class="steps">
+        <li><b>Pick a cake</b>Choose one from our cakes, or bring your own idea.</li>
+        <li><b>Message us on WhatsApp</b>The button sends us the cake's name for you.</li>
+        <li><b>Get your price</b>We confirm the date, size and price with you in the chat.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="cakes" aria-labelledby="cakes-title">
+    <div class="wrap">
+      <h2 id="cakes-title">Our cakes</h2>
+      <div class="chips">
+        <a class="chip" href="#" aria-current="true">All</a>
+        <a class="chip placeholder" href="#">Category 1</a><a class="chip placeholder" href="#">Category 2</a><a class="chip placeholder" href="#">Category 3</a>
+      </div>
+      <div class="row">
+        <div class="card"><img src="../assets/raw/photos/cake-50.jpeg" alt="Red heart birthday cake with cream roses"><p>Red heart cake with roses</p>
+          <a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Red%20heart%20cake%20with%20roses">Order / Ask price on WhatsApp</a></div>
+        <div class="card"><img src="../assets/raw/photos/cake-12.jpeg" alt="Two-tier white cake with red and white roses"><p>Two-tier rose cake</p>
+          <a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Two-tier%20rose%20cake">Order / Ask price on WhatsApp</a></div>
+        <div class="card"><img src="../assets/raw/photos/cake-38.jpeg" alt="Gym-themed birthday cake"><p>Gym theme cake</p>
+          <a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Gym%20theme%20cake">Order / Ask price on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" aria-labelledby="rev-title">
+    <div class="wrap">
+      <h2 id="rev-title">What customers say</h2>
+      <div class="bubble them"><span class="placeholder">Customer review — owner to supply.</span><small class="placeholder">Name</small></div>
+      <div class="bubble them"><span class="placeholder">Customer review — owner to supply.</span><small class="placeholder">Name</small></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Mi Cakes · <span class="placeholder">City / delivery areas</span> · <span class="placeholder">Hours</span></p>
+    <a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake.">Order / Ask price on WhatsApp</a>
+  </div>
+</footer>
+</body>
+</html>

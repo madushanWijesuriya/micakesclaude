@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup I3 — Cake brief · Mi Cakes (throwaway)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --bg:#FCF8FC; --surface:#fff; --alt:#F0E4F0; --ink:#2E1838; --accent:#7B449C; --dark:#7B449C; --on-dark:#fff;
+          --btn:#17733e; --btn-h:#105a30; --br:14px; --head:Raleway, sans-serif; --headW:800; --body:Raleway, sans-serif; }
+  /* Hero: the order brief IS the hero. Fill it in, see the WhatsApp message being written. */
+  .hero { padding-block: 2rem 4rem; }
+  .hero .wrap { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 900px) { .hero .wrap { grid-template-columns: 1fr 1fr; } }
+  .hero h1 .lt { display: block; font-weight: 300; color: #9C60A8; }
+  .brief { background: #fff; border-radius: 24px; padding: 1.5rem; box-shadow: 0 24px 48px -28px rgba(123,68,156,.5); display: grid; gap: 1rem; }
+  .two { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  .preview { margin-top: .5rem; background: #E9F7EE; border-radius: 16px 16px 4px 16px; padding: .9rem 1rem; font-size: .95rem; white-space: pre-line; color: #1d3a2a; }
+  .preview-l { font-weight: 700; font-size: .875rem; color: #4b3a52; margin: 0; }
+  .brief .btn { width: 100%; }
+
+  /* Process strip: a real sequence */
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); counter-reset: f; }
+  .flow li { counter-increment: f; background: #fff; border-radius: 18px; padding: 1.25rem; }
+  .flow li::before { content: counter(f); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; margin-bottom: .6rem; }
+  .flow b { display: block; font-size: 1.1rem; }
+
+  .ideas { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 800px) { .ideas { grid-template-columns: repeat(4, 1fr); } }
+  .idea { background: #fff; border-radius: 18px; overflow: hidden; padding-bottom: 1rem; }
+  .idea img { aspect-ratio: 3/4; object-fit: cover; width: 100%; }
+  .idea p { font-weight: 700; margin: .75rem .9rem .5rem; }
+  .idea a { margin-inline: .9rem; font-weight: 700; color: var(--btn); font-size: .9375rem; }
+
+  .quotes { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .quotes blockquote { margin: 0; background: #fff; border-radius: 18px; padding: 1.5rem; }
+  .quotes p { margin: 0 0 .5rem; font-size: 1.125rem; }
+</style>
+</head>
+<body>
+<div class="note">Mockup I3 — "Cake brief". Ideas from the custom-cake studios (Lima Cakes style process) + enquiry form: the order brief builds your WhatsApp message. Italic = placeholder. <a href="index.html">All</a></div>
+
+<header><div class="wrap"><img src="../../assets/raw/logo/logo-long.png" alt="Mi Cakes"><nav aria-label="Main"><a href="#ideas">Cakes</a><a href="#">Gallery</a><a href="#">About</a><a href="#">Contact</a></nav></div></header>
+
+<main>
+  <section class="hero" aria-labelledby="t">
+    <div class="wrap">
+      <div>
+        <h1 id="t"><span class="lt">Bringing your imaginations</span> to life</h1>
+        <p class="lede">Tell us about your cake in four quick answers. We'll write the WhatsApp message for you, and quote your price in the chat.</p>
+        <img src="../../assets/raw/photos/cake-01.jpeg" alt="Pink butterfly birthday cake" style="border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%">
+      </div>
+      <form class="brief" id="brief" action="#" aria-labelledby="bt">
+        <h2 id="bt" style="margin:0;font-size:1.5rem">Your cake</h2>
+        <div><label for="occ">Occasion</label>
+          <select id="occ"><option>Category 1</option><option>Category 2</option><option>Category 3</option><option>Something else</option></select></div>
+        <div class="two">
+          <div><label for="date">Date needed</label><input id="date" type="date"></div>
+          <div><label for="ppl">Guests</label><input id="ppl" type="number" min="1" placeholder="e.g. 20"></div>
+        </div>
+        <div><label for="idea">Your idea</label><textarea id="idea" rows="3" placeholder="Theme, colours, name on the cake…"></textarea></div>
+        <p class="preview-l" id="pvl">Your message</p>
+        <div class="preview" id="pv" aria-labelledby="pvl"></div>
+        <a class="btn" id="send" href="#">Order / Ask price on WhatsApp</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="ft">
+    <div class="wrap">
+      <h2 id="ft">From idea to cake</h2>
+      <ol class="flow">
+        <li><b>Send your idea</b>A picture, a theme or just a few words.</li>
+        <li><b>Get your price</b>We confirm size, design and price in the chat.</li>
+        <li><b>We bake it</b>Your cake is made for your date.</li>
+        <li><b>Enjoy your day</b><span class="ph">Pickup or delivery — owner to confirm.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ideas" aria-labelledby="it">
+    <div class="wrap">
+      <h2 id="it">Need ideas? Start from one of ours</h2>
+      <div class="ideas">
+        <div class="idea"><img src="../../assets/raw/photos/cake-50.jpeg" alt="Red heart cake with roses"><p>Red heart cake with roses</p><a href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Red%20heart%20cake%20with%20roses">Order / Ask price on WhatsApp</a></div>
+        <div class="idea"><img src="../../assets/raw/photos/cake-12.jpeg" alt="Two-tier rose cake"><p>Two-tier rose cake</p><a href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Two-tier%20rose%20cake">Order / Ask price on WhatsApp</a></div>
+        <div class="idea"><img src="../../assets/raw/photos/cake-38.jpeg" alt="Gym theme cake"><p>Gym theme cake</p><a href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Gym%20theme%20cake">Order / Ask price on WhatsApp</a></div>
+        <div class="idea"><img src="../../assets/raw/photos/cake-25.jpeg" alt="Cream cake with red hearts"><p>Cream cake with red hearts</p><a href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Cream%20cake%20with%20red%20hearts">Order / Ask price on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="qt">
+    <div class="wrap">
+      <h2 id="qt">What customers say</h2>
+      <div class="quotes">
+        <blockquote><p class="ph">Customer review 1 — owner to supply.</p><cite class="ph">Name</cite></blockquote>
+        <blockquote><p class="ph">Customer review 2 — owner to supply.</p><cite class="ph">Name</cite></blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div><h3>Mi Cakes</h3><p>Bringing Your Imaginations to Life</p></div><div><h3>Where</h3><p class="ph">City / delivery areas</p></div><div><h3>Hours</h3><p class="ph">Opening hours</p></div></div></footer>
+<div class="wa-bar"><a class="btn" href="#brief">Start your cake brief</a></div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const build = () => {
+    const lines = ["Hi Mi Cakes, I'd like to order a cake."];
+    lines.push(`Occasion: ${$("occ").value}`);
+    if ($("date").value) lines.push(`Date: ${$("date").value}`);
+    if ($("ppl").value && $("ppl").validity.valid) lines.push(`Guests: ${$("ppl").value}`);
+    if ($("idea").value.trim()) lines.push(`Idea: ${$("idea").value.trim()}`);
+    lines.push("Can you tell me the price?");
+    const msg = lines.join("\n");
+    $("pv").textContent = msg;
+    $("send").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  };
+  $("brief").addEventListener("input", build);
+  build();
+</script>
+</body>
+</html>

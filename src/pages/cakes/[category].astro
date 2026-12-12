@@ -1,0 +1,48 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CakeCard from '../../components/CakeCard.astro';
+import CategoryChips from '../../components/CategoryChips.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import WhatsAppButton from '../../components/WhatsAppButton.astro';
+import { SHOWN_CATEGORIES, cakesIn, type Category } from '../../data/cakes';
+import { categoryMessage } from '../../lib/whatsapp';
+
+export const getStaticPaths = (() =>
+  SHOWN_CATEGORIES.map((category) => ({ params: { category: category.slug }, props: { category } }))) satisfies GetStaticPaths;
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const cakes = cakesIn(category.slug);
+---
+
+<BaseLayout
+  title={category.title}
+  description={category.description}
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Cakes', path: '/cakes/' },
+    { name: category.name, path: `/cakes/${category.slug}/` },
+  ]}
+>
+  <PageTitle h1={category.h1} lede={category.intro}>
+    <WhatsAppButton message={categoryMessage(category.label)} />
+  </PageTitle>
+
+  <section class="container-page mt-8">
+    <div class="rounded-[20px] bg-white p-5">
+      <CategoryChips current={category.slug} on="white" />
+    </div>
+    <ul class="mt-6 grid grid-cols-2 gap-3 min-[480px]:gap-4 min-[900px]:grid-cols-4">
+      {
+        cakes.map((cake) => (
+          <li class="flex">
+            <CakeCard cake={cake} heading="h2" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>

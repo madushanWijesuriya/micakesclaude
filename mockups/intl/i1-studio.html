@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup I1 — Studio · Mi Cakes (throwaway)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+  :root { --bg:#fff; --surface:#fff; --alt:#FAF5FB; --ink:#2B1A33; --accent:#5A2F75; --dark:#5A2F75; --on-dark:#F0E4F0;
+          --btn:#5A2F75; --btn-h:#7B449C; --br:2px; --head:"Cormorant Garamond", serif; --headW:600; --body:Raleway, sans-serif; }
+  /* Seasonal panel hero: one image, one headline, one action */
+  .hero { padding-block: 0 3rem; }
+  .panel { display: grid; background: #F0E4F0; }
+  @media (min-width: 860px) { .panel { grid-template-columns: 1.2fr 1fr; min-height: 560px; } }
+  .panel img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4/5; }
+  @media (min-width: 860px) { .panel img { aspect-ratio: auto; } }
+  .panel .txt { padding: 2.5rem 1.5rem; align-self: center; }
+  @media (min-width: 860px) { .panel .txt { padding: 3rem 3.5rem; } }
+  .panel .season { font-weight: 700; color: var(--accent); margin: 0 0 .75rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  /* Trust strip */
+  .trust { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); padding-block: 2rem; border-bottom: 1px solid #E6D6EA; text-align: center; }
+  .trust b { display: block; font-family: var(--head); font-size: 1.6rem; color: var(--accent); }
+
+  /* Occasion tiles, each with its own link */
+  .occ { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .occ a { text-decoration: none; color: var(--ink); }
+  .occ img { aspect-ratio: 3/4; object-fit: cover; width: 100%; }
+  .occ h3 { margin-top: .9rem; }
+  .occ span { font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Story */
+  .story .wrap { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 860px) { .story .wrap { grid-template-columns: 1fr 1fr; } }
+  .story img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+  .story p { max-width: 55ch; }
+
+  .feat { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .feat img { aspect-ratio: 3/4; object-fit: cover; width: 100%; }
+  .feat p { font-weight: 700; margin: .75rem 0 .6rem; }
+
+  .info { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .info div { border-top: 2px solid var(--accent); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<div class="note">Mockup I1 — "Studio". Ideas from Peggy Porschen + Konditor: seasonal panel hero, trust strip, story, care info. Italic = placeholder. <a href="index.html">All</a></div>
+
+<header><div class="wrap"><img src="../../assets/raw/logo/logo-long.png" alt="Mi Cakes"><nav aria-label="Main"><a href="#occ">Cakes</a><a href="#">Gallery</a><a href="#story">About</a><a href="#">Contact</a></nav></div></header>
+
+<main>
+  <section class="hero" aria-labelledby="t">
+    <div class="panel">
+      <img src="../../assets/raw/photos/cake-12.jpeg" alt="Two-tier white cake with red and white roses">
+      <div class="txt">
+        <p class="season ph">Seasonal line — e.g. "Now taking orders for [month]"</p>
+        <h1 id="t">Bringing your imaginations to life</h1>
+        <p class="lede">Custom cakes made for your celebration. Tell us your idea and we'll quote your cake on WhatsApp.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake.">Order / Ask price on WhatsApp</a>
+          <a class="btn ghost" href="#occ">See our cakes</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap trust">
+      <div><b class="ph">Since [year]</b>baking in <span class="ph">[city]</span></div>
+      <div><b>Made to order</b>every cake designed for you</div>
+      <div><b class="ph">[Rating / review count]</b>from our customers</div>
+    </div>
+  </section>
+
+  <section id="occ" aria-labelledby="ot">
+    <div class="wrap">
+      <h2 id="ot">Cakes for every occasion</h2>
+      <div class="occ">
+        <a href="#"><img src="../../assets/raw/photos/cake-01.jpeg" alt=""><h3 class="ph">Category 1</h3><span>See cakes</span></a>
+        <a href="#"><img src="../../assets/raw/photos/cake-12.jpeg" alt=""><h3 class="ph">Category 2</h3><span>See cakes</span></a>
+        <a href="#"><img src="../../assets/raw/photos/cake-38.jpeg" alt=""><h3 class="ph">Category 3</h3><span>See cakes</span></a>
+        <a href="#"><img src="../../assets/raw/photos/cake-25.jpeg" alt=""><h3 class="ph">Category 4</h3><span>See cakes</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story alt" id="story" aria-labelledby="st">
+    <div class="wrap">
+      <img src="../../assets/raw/photos/cake-50.jpeg" alt="Red heart birthday cake with roses">
+      <div>
+        <h2 id="st">The story behind Mi Cakes</h2>
+        <p class="ph">A few lines from the owner: who bakes, how it started, what you love about making cakes. Owner to supply.</p>
+        <a class="btn ghost" href="#">Read our story</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ft">
+    <div class="wrap">
+      <h2 id="ft">Recently made</h2>
+      <div class="feat">
+        <div><img src="../../assets/raw/photos/cake-50.jpeg" alt="Red heart cake with roses"><p>Red heart cake with roses</p><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Red%20heart%20cake%20with%20roses">Order / Ask price on WhatsApp</a></div>
+        <div><img src="../../assets/raw/photos/cake-01.jpeg" alt="Pink butterfly birthday cake"><p>Pink butterfly cake</p><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Pink%20butterfly%20cake">Order / Ask price on WhatsApp</a></div>
+        <div><img src="../../assets/raw/photos/cake-38.jpeg" alt="Gym theme birthday cake"><p>Gym theme cake</p><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20%2F%20ask%20the%20price%20of%3A%20Gym%20theme%20cake">Order / Ask price on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" aria-labelledby="it">
+    <div class="wrap">
+      <h2 id="it">Good to know</h2>
+      <div class="info">
+        <div><h3>Ordering</h3><p class="ph">How many days before your date to order. Owner to supply.</p></div>
+        <div><h3>Cake care</h3><p class="ph">How to store the cake and how long it keeps. Owner to supply.</p></div>
+        <div><h3>Ingredients and allergies</h3><p class="ph">Egg-free / allergy notes, if offered. Owner to supply.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><div><h3>Mi Cakes</h3><p>Bringing Your Imaginations to Life</p></div><div><h3>Where</h3><p class="ph">City / delivery areas</p></div><div><h3>Hours</h3><p class="ph">Opening hours</p></div></div></footer>
+<div class="wa-bar"><a class="btn" href="https://wa.me/?text=Hi%20Mi%20Cakes%2C%20I%27d%20like%20to%20order%20a%20cake.">Order / Ask price on WhatsApp</a></div>
+</body>
+</html>

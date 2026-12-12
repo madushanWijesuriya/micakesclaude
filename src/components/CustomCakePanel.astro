@@ -1,0 +1,29 @@
+---
+// DESIGN.md "Custom cake": a white panel with a secondary pill button that opens the order sheet in custom mode.
+// Without JS the button cannot open the sheet, so it is hidden and a WhatsApp button with the custom message
+// takes its place.
+import { customOrderMessage } from '../lib/whatsapp';
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<div class="flex flex-wrap items-center justify-between gap-4 rounded-[20px] bg-white p-5">
+  <div class="min-w-0 flex-[1_1_280px]">
+    <h2 class="m-0 font-sans text-lg leading-[1.35] font-bold text-plum">Can't find it? Tell us your idea</h2>
+    <p class="mt-1 mb-0">Pick the occasion, describe the cake, then send us a photo of a design you like.</p>
+  </div>
+  <button
+    type="button"
+    data-order-sheet="custom"
+    class="inline-flex min-h-12 items-center rounded-full border-2 border-plum bg-white px-5 font-bold text-plum"
+  >
+    Plan a custom cake
+  </button>
+  <noscript>
+    <style>
+      [data-order-sheet='custom'] {
+        display: none;
+      }
+    </style>
+    <WhatsAppButton message={customOrderMessage({})} />
+  </noscript>
+</div>

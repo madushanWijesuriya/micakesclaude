@@ -1,0 +1,71 @@
+---
+// DESIGN.md "Footer": plum rounded panel inside the content width, 16px from the page bottom. Brand row with the
+// WhatsApp button, then three columns (pages, cake categories, ordering), then the copyright line.
+import { Image } from 'astro:assets';
+import logoMark from '../../assets/raw/logo/logo-mark.png';
+import { business, locationLine } from '../data/business';
+import { SHOWN_CATEGORIES } from '../data/cakes';
+import { NAV_ITEMS, visibleNav } from '../lib/nav';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const pageFiles = Object.keys(import.meta.glob('../pages/**/*.astro'));
+const nav = visibleNav(NAV_ITEMS, pageFiles);
+const year = new Date().getFullYear();
+const heading = 'm-0 mb-3 font-sans text-sm font-bold text-white';
+const link = 'inline-flex min-h-11 items-center leading-snug text-on-dark no-underline hover:text-white hover:underline';
+---
+
+<footer class="container-page mt-16 mb-4">
+  <!-- pb-24: room for the floating WhatsApp button, so it never covers footer text. -->
+  <div data-footer-panel class="on-dark rounded-[28px] bg-plum px-6 pt-8 pb-24 text-sm text-on-dark min-[700px]:px-10 min-[700px]:pt-10">
+    <div class="flex flex-wrap items-center justify-between gap-6">
+      <a href="/" aria-label={`${business.name}, home`} class="flex items-center gap-3 no-underline">
+        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white">
+          <Image src={logoMark} alt={`${business.name} logo`} height={40} densities={[1, 2]} class="h-10 w-auto" />
+        </span>
+        <span class="flex flex-col">
+          <span class="text-xl leading-none font-bold text-white">{business.name}</span>
+          <span class="mt-1 text-sm text-on-dark">{business.tagline}</span>
+        </span>
+      </a>
+      <WhatsAppButton />
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-8 min-[700px]:grid-cols-3">
+      <nav aria-label="Footer">
+        <h2 class={heading}>Pages</h2>
+        <ul class="m-0 list-none p-0">
+          {nav.map((item) => <li><a href={item.href} class={link}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class={heading}>Cakes</h2>
+        <ul class="m-0 list-none p-0">
+          {SHOWN_CATEGORIES.map((c) => <li><a href={`/cakes/${c.slug}/`} class={link}>{c.name}</a></li>)}
+        </ul>
+      </div>
+
+      <div class="col-span-2 min-[700px]:col-span-1">
+        <h2 class={heading}>Ordering</h2>
+        <ul class="m-0 flex list-none flex-col gap-2 p-0">
+          <li>{locationLine}</li>
+          <li>Pickup in Nugegoda is also possible</li>
+          <li>Please order at least 4 days ahead</li>
+          {business.hours && <li>{business.hours}</li>}
+          {
+            business.telephone && (
+              <li>
+                <a href={`tel:+${business.telephone.replace(/\D/g, '')}`} class:list={[link, 'underline']}>
+                  {business.telephone}
+                </a>
+              </li>
+            )
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="mt-8 mb-0 border-t border-white/15 pt-6 text-on-dark">© {year} {business.name}. Made to order in Nugegoda.</p>
+  </div>
+</footer>
